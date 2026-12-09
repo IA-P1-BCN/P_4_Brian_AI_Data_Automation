@@ -40,6 +40,7 @@ Calculados sobre los pedidos que pasan los filtros del dashboard:
 - Vendedores y categorías: top categorías y top vendedores.
 - Filtros: año y estado del cliente.
 - Tabla resumen de pagos, ordenable y descargable.
+- Mapa de Brasil con la facturación por estado.
 
 `geolocation` se carga en MySQL porque forma parte del dataset, pero este dashboard no la usa.
 
