@@ -1,0 +1,11 @@
+.env
+.venv/
+venv/
+kaggle/
+__pycache__/
+*.pyc
+.pytest_cache/
+.streamlit/
+output/*.csv
+*.egg-info/
+.DS_Store
