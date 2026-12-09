@@ -39,6 +39,7 @@ Calculados sobre los pedidos que pasan los filtros del dashboard:
 - Tiempo: pedidos y facturación por mes.
 - Vendedores y categorías: top categorías y top vendedores.
 - Filtros: año y estado del cliente.
+- Tabla resumen de pagos, ordenable y descargable.
 
 `geolocation` se carga en MySQL porque forma parte del dataset, pero este dashboard no la usa.
 

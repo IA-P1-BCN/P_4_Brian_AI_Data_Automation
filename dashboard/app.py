@@ -206,3 +206,28 @@ fig_sellers.update_layout(
     height=520,
 )
 st.plotly_chart(fig_sellers, use_container_width=True)
+
+st.subheader("Resumen")
+st.caption(
+    "Pagos de los pedidos filtrados, no precio de artículo. "
+    "Pulsa una columna para ordenar."
+)
+if len(estado_sel) == 1:
+    resumen = pedidos_f.groupby(["customer_city", "anio"], as_index=False).agg(
+        pedidos=("order_id", "nunique"),
+        facturacion=("facturacion", "sum"),
+    )
+else:
+    resumen = pedidos_f.groupby(["customer_state", "anio"], as_index=False).agg(
+        pedidos=("order_id", "nunique"),
+        facturacion=("facturacion", "sum"),
+    )
+resumen["ticket_medio"] = (resumen["facturacion"] / resumen["pedidos"]).round(2)
+resumen = resumen.sort_values("facturacion", ascending=False)
+st.dataframe(resumen, use_container_width=True, hide_index=True)
+st.download_button(
+    "Descargar resumen",
+    resumen.to_csv(index=False).encode("utf-8"),
+    file_name="resumen_olist.csv",
+    mime="text/csv",
+)
