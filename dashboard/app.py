@@ -1,6 +1,7 @@
-"""Dashboard. Lee solo los CSV de output/. No toca MySQL."""
+"""Dashboard. Lee los CSV de output/. Solo el botón del ETL toca MySQL."""
 
 import json
+import sys
 from pathlib import Path
 
 import pandas as pd
@@ -11,6 +12,10 @@ from plotly.subplots import make_subplots
 
 ROOT = Path(__file__).resolve().parents[1]
 OUTPUT = ROOT / "output"
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+
+from src.olist_ETL import run_etl
 
 st.set_page_config(page_title="Olist — automatización", layout="wide")
 
@@ -65,6 +70,19 @@ with st.sidebar:
     st.header("Filtros")
     anio_sel = st.multiselect("Año", anios, default=anios)
     estado_sel = st.multiselect("Estado", estados, default=estados)
+    st.divider()
+    if st.button("Volver a ejecutar el ETL"):
+        with st.spinner("Leyendo MySQL y validando el grano…"):
+            try:
+                run_etl()
+            except SystemExit as exc:
+                st.error(
+                    str(exc)
+                    or "El ETL se detuvo. Los CSV anteriores no se han sustituido."
+                )
+            else:
+                st.cache_data.clear()
+                st.rerun()
 
 if not anio_sel or not estado_sel:
     st.warning("Elige al menos un año y un estado.")
